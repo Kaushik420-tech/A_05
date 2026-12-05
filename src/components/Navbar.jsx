@@ -27,11 +27,17 @@ export default function Navbar() {
       if (event.key === 'Escape') setMenuOpen(false);
     };
 
+    const handleResize = () => {
+      if (window.innerWidth > 960) setMenuOpen(false);
+    };
+
     document.addEventListener('keydown', handleKeyDown);
+    window.addEventListener('resize', handleResize);
 
     return () => {
       document.body.classList.remove('menu-open');
       document.removeEventListener('keydown', handleKeyDown);
+      window.removeEventListener('resize', handleResize);
     };
   }, [menuOpen]);
 

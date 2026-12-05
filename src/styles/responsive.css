@@ -107,7 +107,7 @@
    Responsive technology catalogue
    ========================================================================== */
 
-@media (max-width: 1120px) {
+@media (max-width: 1180px) {
   .tech-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -203,6 +203,7 @@
   }
 
   .navbar {
+    position: relative;
     grid-template-columns: 40px 1fr auto;
     gap: 10px;
   }
@@ -213,7 +214,10 @@
   }
 
   .navbar__brand {
-    justify-self: center;
+    position: absolute;
+    left: 50%;
+    justify-self: auto;
+    transform: translateX(-50%);
   }
 
   .navbar__links {
@@ -239,9 +243,10 @@
     top: 100%;
     right: 0;
     left: 0;
+    display: block;
     visibility: hidden;
     border-bottom: 1px solid var(--color-border);
-    background: rgba(255, 255, 255, 0.98);
+    background: #ffffff;
     box-shadow: 0 20px 35px rgba(16, 24, 40, 0.09);
     opacity: 0;
     pointer-events: none;
@@ -250,8 +255,6 @@
       opacity 180ms ease,
       transform 200ms var(--ease-out),
       visibility 180ms ease;
-    -webkit-backdrop-filter: blur(16px);
-    backdrop-filter: blur(16px);
   }
 
   .mobile-nav.is-open {
@@ -295,6 +298,73 @@
     font-weight: 500;
     letter-spacing: 0.06em;
   }
+
+  .footer__main {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 36px;
+    padding: 48px 0 38px;
+  }
+
+  .footer__brand p {
+    max-width: 390px;
+  }
+
+  .footer__links {
+    gap: 28px;
+  }
+
+  .footer__group a {
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 540px) {
+  .navbar__actions {
+    gap: 7px;
+  }
+
+  .navbar__signin {
+    font-size: 11px;
+  }
+
+  .navbar__signup {
+    min-height: 32px;
+    padding: 0 11px;
+    font-size: 11px;
+  }
+
+  .footer__main {
+    padding: 42px 0 34px;
+  }
+
+  .footer__links {
+    gap: 18px;
+  }
+
+  .footer__group ul {
+    gap: 9px;
+  }
+
+  .footer__group a {
+    font-size: 11.5px;
+  }
+
+  .footer__bottom {
+    flex-wrap: wrap;
+    gap: 9px 20px;
+    padding-top: 18px;
+    padding-bottom: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .navbar__brand {
+    gap: 0;
+  }
+
+  .navbar__brand .brand__name {
+    display: none;
+  }
 }
 
 @media (max-width: 380px) {
@@ -307,7 +377,7 @@
   }
 
   .navbar__brand {
-    gap: 7px;
+    gap: 0;
   }
 
   .navbar__brand .brand__mark {
@@ -318,22 +388,26 @@
     font-size: 10.5px;
   }
 
-  .navbar__brand .brand__name {
-    font-size: 17px;
-  }
-
   .navbar__actions {
-    gap: 8px;
+    gap: 7px;
   }
 
   .navbar__signin {
-    font-size: 11.5px;
+    font-size: 11px;
   }
 
   .navbar__signup {
     min-height: 32px;
-    padding: 0 11px;
-    font-size: 11px;
+    padding: 0 10px;
+    font-size: 10.5px;
+  }
+
+  .footer__links {
+    gap: 14px;
+  }
+
+  .footer__group a {
+    font-size: 10.8px;
   }
 
   .auth-backdrop {

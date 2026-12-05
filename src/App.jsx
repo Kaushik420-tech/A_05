@@ -3,6 +3,7 @@ import { ToastContainer, toast } from 'react-toastify';
 import Navbar from './components/Navbar.jsx';
 import Hero from './components/Hero.jsx';
 import TechnologySection from './components/TechnologySection.jsx';
+import Footer from './components/Footer.jsx';
 
 const MINIMUM_LOADING_TIME = 400;
 
@@ -91,6 +92,8 @@ export default function App() {
           onRemoveAll={handleRemoveAll}
         />
       </main>
+
+      <Footer />
 
       <ToastContainer
         position="bottom-right"
