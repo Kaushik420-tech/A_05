@@ -5,7 +5,7 @@ export default function Brand({ className = '', markClassName = '' }) {
         DS
       </span>
       <span className="brand__name">
-        Dev<span className="brand__accent">Stack</span>
+        Dev <span className="brand__accent">Stack</span>
       </span>
     </span>
   );

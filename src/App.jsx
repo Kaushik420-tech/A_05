@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ToastContainer, toast } from 'react-toastify';
 import Navbar from './components/Navbar.jsx';
 import Hero from './components/Hero.jsx';
@@ -13,6 +13,7 @@ export default function App() {
   const [error, setError] = useState('');
   const [retryCount, setRetryCount] = useState(0);
   const [stack, setStack] = useState([]);
+  const stackIdsRef = useRef(new Set());
 
   useEffect(() => {
     const controller = new AbortController();
@@ -55,22 +56,25 @@ export default function App() {
   const addedIds = new Set(stack.map((technology) => technology.id));
 
   const handleAdd = (technology) => {
-    if (stack.some((item) => item.id === technology.id)) {
+    if (stackIdsRef.current.has(technology.id)) {
       toast.warning(`${technology.name} is already in your stack.`);
       return;
     }
 
+    stackIdsRef.current.add(technology.id);
     setStack((current) => [...current, technology]);
     toast.success(`${technology.name} added to your stack.`);
   };
 
   const handleRemove = (technology) => {
+    stackIdsRef.current.delete(technology.id);
     setStack((current) => current.filter((item) => item.id !== technology.id));
     toast.info(`${technology.name} removed from your stack.`);
   };
 
   const handleRemoveAll = () => {
-    if (stack.length === 0) return;
+    if (stackIdsRef.current.size === 0) return;
+    stackIdsRef.current.clear();
     setStack([]);
     toast.info('Your stack has been cleared.');
   };

@@ -32,6 +32,7 @@
   font-size: 19px;
   font-weight: 800;
   letter-spacing: -0.045em;
+  white-space: nowrap;
 }
 
 .brand__accent {
