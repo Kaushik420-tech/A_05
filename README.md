@@ -1,63 +1,60 @@
 # DevStack — Build Your Ideal Development Stack
 
-DevStack is a responsive development-stack builder built for the A-5 Dev Stack assignment. Browse a curated catalogue of modern technologies, compare them at a glance, and assemble a personal stack without creating an account.
+DevStack is a responsive development-stack builder made for the A-5 Dev Stack assignment. It loads a technology catalogue from JSON, lets visitors assemble a personal stack, and gives clear feedback for every change.
 
-The project uses a JSON-driven catalogue, a live stack selection, toast feedback, loading and error states, and a single orange-to-violet brand gradient that can re-theme the entire interface.
+The interface uses one shared orange → pink → violet gradient for the brand, hero highlight, primary buttons, and toast progress bar.
 
 ## Preview
 
 ![DevStack desktop preview](./docs/preview-desktop.png)
 
 <p align="center">
-  <img src="./docs/preview-mobile.png" width="300" alt="DevStack responsive mobile view" />
+  <img src="./docs/preview-mobile.png" width="300" alt="DevStack mobile preview" />
 </p>
 
-## Technology
+## Built With
 
 - **React 19** with JavaScript and JSX
-- **Vite 8** for development and production builds
-- **React-Toastify** for add, duplicate, remove, and clear notifications
-- **Custom CSS** with responsive layout, design tokens, and local font files
-- **JSON** as the single source of truth for the technology catalogue
-- **Local SVG technology icons** for reliable rendering without third-party requests
+- **Vite 8** for the development server and production build
+- **React-Toastify** for add, duplicate, remove, and clear messages
+- **Plain CSS** with responsive breakpoints, custom properties, and local fonts
+- **JSON** as the source of the technology catalogue
+- **Local SVG icons** so the cards do not depend on external image requests
 
-## Features
+## Main Features
 
-1. **JSON-powered catalogue** — Twelve technologies are fetched from `/public/data/technologies.json`, displayed in a responsive 3 / 2 / 1-column card grid, and protected by a real loading state and retryable error state.
-2. **Interactive stack builder** — Add technologies to a dedicated “Your Stack” panel, prevent duplicates, disable already-selected cards, remove individual items, or clear the whole stack with one click. Every action gives a toast notification.
-3. **Responsive, accessible design** — A sticky desktop navbar and a hamburger-style mobile navbar, semantic landmarks, keyboard-friendly controls, visible focus states, reduced-motion support, and layouts tested from 320 px to 1440 px.
-4. **Single-source brand theme** — The orange → pink → violet gradient is declared once as `--brand-gradient` and reused by the logo, hero heading, primary buttons, and toast progress bars.
+1. **JSON technology catalogue** — Twelve technologies are fetched from `/public/data/technologies.json`. The grid shows three cards per row on desktop, two on tablets, and one on phones. Loading and retryable error states are included.
+2. **Working stack panel** — Cards can be added to the “Your Stack” sidebar. Selected cards become disabled, duplicates are blocked with a warning toast, and items can be removed one at a time or cleared together.
+3. **Responsive navigation** — The navbar stays sticky while scrolling. On smaller screens the links move into a hamburger menu that closes on Escape, on link selection, and when the viewport becomes wider.
+4. **Shared brand theme** — The gradient is defined once as `--brand-gradient` in `src/styles/base.css`. Updating that one value changes every place the gradient is used.
 
 ## Getting Started
 
 ```bash
-# 1. Install dependencies
 npm install
-
-# 2. Start the Vite development server
 npm run dev
+```
 
-# 3. Create a production build
+To check the production build:
+
+```bash
 npm run build
-
-# 4. Preview the production build locally
 npm run preview
 ```
 
-Open the local URL printed by Vite (usually `http://localhost:5173`).
+Open the local URL printed by Vite. The development server usually starts at `http://localhost:5173`.
 
 ## Project Structure
 
 ```text
 A05/
 ├── public/
-│   ├── data/technologies.json    # Catalogue data loaded at runtime
-│   ├── icons/                    # Locally hosted technology logos
+│   ├── data/technologies.json    # Catalogue used by the app
+│   ├── icons/                    # Technology logo files
 │   └── favicon.svg
 ├── src/
-│   ├── assets/                   # Hero artwork and local font files
+│   ├── assets/                   # Hero image and local font files
 │   ├── components/
-│   │   ├── AuthDialog.jsx        # Sign in / sign up demo dialog
 │   │   ├── Brand.jsx
 │   │   ├── Footer.jsx
 │   │   ├── Hero.jsx
@@ -67,11 +64,11 @@ A05/
 │   │   ├── TechnologyCard.jsx
 │   │   └── TechnologySection.jsx
 │   ├── styles/
-│   │   ├── base.css              # Tokens, typography, reset, shared utilities
-│   │   ├── components.css        # Component and section styles
+│   │   ├── base.css              # Tokens, reset, typography, shared controls
+│   │   ├── components.css        # Page sections and components
 │   │   ├── global.css            # Style entry point
-│   │   └── responsive.css        # Breakpoints and responsive adjustments
-│   ├── App.jsx                   # Catalogue fetching and stack state
+│   │   └── responsive.css        # Breakpoints
+│   ├── App.jsx                   # Catalogue request and stack state
 │   └── main.jsx
 ├── index.html
 └── vite.config.js
@@ -79,10 +76,10 @@ A05/
 
 ## Notes
 
-- This is a front-end build. Sign in and sign up open a polished demo dialog only; no account data is sent or stored.
-- The technology logos are sourced from [Simple Icons](https://simpleicons.org/) and stored locally. The hero artwork was provided with the assignment assets.
-- The interface uses meaningful technology-focused copy throughout — no placeholder lorem ipsum.
-- The repository includes a sequence of meaningful Git commits covering setup, data, design, catalogue, stack interactions, footer, documentation, and final QA.
+- The Sign In and Sign Up controls are included because the navbar design requires them. This project has no account system; clicking either one shows a short informational toast.
+- Technology logos come from [Simple Icons](https://simpleicons.org/) and are stored locally. The hero artwork came from the assignment resources.
+- All visible copy is written for this project; there is no placeholder lorem ipsum.
+- The repository has a series of meaningful commits covering the build, data, navigation, catalogue, stack behaviour, responsive styling, and documentation.
 
 ---
 
@@ -90,28 +87,28 @@ A05/
 
 ### 1. What is JSX, and why is it used in React?
 
-JSX is a syntax extension that lets us write HTML-like markup inside JavaScript. React components use it because nested UI is easier to read and maintain than long chains of `React.createElement()` calls, while the compiler still turns it into regular JavaScript.
+JSX is a way of writing HTML-like markup inside JavaScript. React uses it because a component's layout is easier to read and change than a long chain of `React.createElement()` calls. The build tool turns JSX into normal JavaScript.
 
 ### 2. What is the difference between props and state?
 
-Props are values passed into a component by its parent and are read-only for the child. State is data owned by a component; changing it with its setter tells React to render that component again.
+Props are values that a parent sends into a child component. A child should treat them as read-only. State is data a component owns; when its setter is called, React renders that part of the page again.
 
 ### 3. What does the `useState` hook do, and where did you use it in this project?
 
-`useState` gives a function component a piece of memory and a setter for updating it. In this project it stores the fetched technologies, loading and error states, the selected stack, the active navigation link, the mobile menu state, and the authentication dialog mode.
+`useState` gives a component a value to remember and a function to update it. In `App`, I used it for the technologies, request status, retry counter, and stack. In `Navbar`, it stores whether the mobile menu is open and which link is active.
 
 ### 4. What does the `useEffect` hook do, and why did you need it to load the JSON data?
 
-`useEffect` runs side effects after rendering, such as fetching data or subscribing to events. I used it to request `technologies.json` when the app mounts, update the loading state, and clean up the request with an `AbortController` if the component unmounts.
+`useEffect` runs work that happens after rendering, such as fetching data or adding event listeners. I used it to request `technologies.json` when the app starts and whenever the user clicks Try Again. The cleanup function aborts an unfinished request. The navbar also uses an effect to lock page scrolling and listen for Escape while its menu is open.
 
 ### 5. Why does every item in a `.map()` list need a unique `key` prop?
 
-The key tells React which rendered item corresponds to which data record. Stable, unique keys let React update, remove, or reorder the correct elements efficiently and avoid state being attached to the wrong card.
+The key lets React match each element in the new list with the same item in the previous list. That helps React update the correct card when the list changes. Keys should be stable and unique, so I use each technology's `id`.
 
 ### 6. What is conditional rendering? Show one place you used it.
 
-Conditional rendering means showing different UI based on a condition. In `StackPanel`, I render the dashed “Your stack is empty.” panel when `stack.length === 0`; once items exist, that same area renders the selected stack items and the “Remove All” button instead.
+Conditional rendering means showing different content depending on a condition. In `StackPanel`, I check `isEmpty`; the empty message appears when nothing is selected, and the item list plus Remove All button appear when the stack has items. The catalogue uses the same idea for its loading, error, and ready views.
 
 ### 7. How do you pass data from a parent component to a child component, and how does a child send something back to the parent?
 
-A parent passes data down through props. A child sends information back by calling a callback function that the parent provided as a prop. For example, `TechnologySection` passes `onAdd` to each `TechnologyCard`; clicking the card’s button calls that function, and `App` updates the shared stack state.
+A parent passes data down with props. A child sends something back by calling a function it received as a prop. For example, `TechnologySection` gives each card an `onAdd` prop. When the card button is clicked, it calls `onAdd(technology)`, and `App` updates the stack.
