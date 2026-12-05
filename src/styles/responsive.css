@@ -104,6 +104,63 @@
 }
 
 /* ==========================================================================
+   Responsive technology catalogue
+   ========================================================================== */
+
+@media (max-width: 1120px) {
+  .tech-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .technologies {
+    padding: 54px 0 76px;
+  }
+
+  .section-heading {
+    margin-bottom: 24px;
+  }
+
+  .tech-status {
+    min-height: 400px;
+  }
+}
+
+@media (max-width: 620px) {
+  .technologies {
+    padding-top: 46px;
+  }
+
+  .section-heading h2 {
+    font-size: clamp(1.95rem, 9vw, 2.35rem);
+  }
+
+  .section-heading p {
+    max-width: 360px;
+    margin-top: 8px;
+    font-size: 13.5px;
+  }
+
+  .tech-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 15px;
+  }
+
+  .tech-card {
+    padding: 19px;
+  }
+
+  .tech-card__description {
+    font-size: 13px;
+  }
+
+  .tech-status {
+    min-height: 340px;
+  }
+}
+
+/* ==========================================================================
    Responsive navigation
    ========================================================================== */
 

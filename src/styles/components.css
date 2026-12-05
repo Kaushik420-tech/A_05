@@ -307,6 +307,353 @@
 }
 
 /* ==========================================================================
+   Technology catalogue
+   ========================================================================== */
+
+.technologies {
+  position: relative;
+  padding: 66px 0 96px;
+  scroll-margin-top: calc(var(--nav-height) + 10px);
+}
+
+.section-heading {
+  margin-bottom: 28px;
+}
+
+.section-heading h2 {
+  color: #0b1220;
+  font-size: clamp(2.15rem, 3.7vw, 2.85rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.052em;
+}
+
+.section-heading p {
+  margin-top: 10px;
+  color: #667085;
+  font-size: 15px;
+  line-height: 1.55;
+  letter-spacing: -0.012em;
+}
+
+.tech-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  scroll-margin-top: calc(var(--nav-height) + 24px);
+}
+
+.tech-card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  padding: 20px 20px 18px;
+  border: 1px solid #e8ebf0;
+  border-radius: 14px;
+  background: #ffffff;
+  box-shadow: var(--shadow-card);
+  transition:
+    transform 220ms var(--ease-out),
+    border-color 220ms ease,
+    box-shadow 220ms var(--ease-out);
+}
+
+.tech-card:hover {
+  border-color: #e3dceb;
+  box-shadow: var(--shadow-card-hover);
+  transform: translateY(-3px);
+}
+
+.tech-card__top {
+  display: flex;
+  min-height: 36px;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.tech-card__icon {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+  place-items: center;
+}
+
+.tech-card__icon img {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+}
+
+.tech-badge {
+  display: inline-flex;
+  min-height: 23px;
+  align-items: center;
+  padding: 0 9px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.tech-badge--blue {
+  border-color: #d6e9ff;
+  background: #eef7ff;
+  color: #2474c8;
+}
+
+.tech-badge--green {
+  border-color: #d1fadf;
+  background: #ecfdf3;
+  color: #168a52;
+}
+
+.tech-badge--orange {
+  border-color: #fedfca;
+  background: #fff4ec;
+  color: #c45a18;
+}
+
+.tech-badge--indigo {
+  border-color: #e0e7ff;
+  background: #eef2ff;
+  color: #4f46e5;
+}
+
+.tech-badge--pink {
+  border-color: #fce7f3;
+  background: #fdf2f8;
+  color: #c0266d;
+}
+
+.tech-badge--amber {
+  border-color: #fef0c7;
+  background: #fffaeb;
+  color: #a15c07;
+}
+
+.tech-badge--sky {
+  border-color: #d8ecff;
+  background: #f0f8ff;
+  color: #1570b8;
+}
+
+.tech-badge--cyan {
+  border-color: #cffafe;
+  background: #ecfeff;
+  color: #0e7490;
+}
+
+.tech-badge--neutral {
+  border-color: var(--color-border);
+  background: var(--color-surface-soft);
+  color: #475467;
+}
+
+.tech-card__name {
+  margin-top: 13px;
+  color: #101828;
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -0.035em;
+}
+
+.tech-card__description {
+  margin-top: 7px;
+  margin-bottom: 20px;
+  color: #667085;
+  font-size: 12.6px;
+  line-height: 1.58;
+  letter-spacing: -0.003em;
+}
+
+.tech-card__meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: auto;
+  margin-bottom: 15px;
+}
+
+.tech-category {
+  display: inline-flex;
+  min-height: 22px;
+  align-items: center;
+  padding: 0 8px;
+  border: 1px solid #eaecf0;
+  border-radius: 5px;
+  background: #f8fafc;
+  color: #475467;
+  font-size: 9.7px;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.tech-category--frontend {
+  border-color: #dbeafe;
+  background: #eff6ff;
+  color: #2f66c3;
+}
+
+.tech-category--backend {
+  border-color: #d1fadf;
+  background: #ecfdf3;
+  color: #168052;
+}
+
+.tech-category--database {
+  border-color: #e9e3ff;
+  background: #f5f2ff;
+  color: #6941c6;
+}
+
+.tech-category--language {
+  border-color: #fef0c7;
+  background: #fffaeb;
+  color: #a15c07;
+}
+
+.tech-category--styling {
+  border-color: #cffafe;
+  background: #ecfeff;
+  color: #0e7490;
+}
+
+.tech-category--devops {
+  border-color: #e0e7ff;
+  background: #eef2ff;
+  color: #4f46e5;
+}
+
+.tech-card__difficulty {
+  overflow: hidden;
+  color: #667085;
+  font-size: 9.9px;
+  font-weight: 400;
+  line-height: 1;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tech-card__rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+  color: #4b5565;
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.tech-card__rating svg {
+  color: #f5a623;
+}
+
+.tech-card__button {
+  width: 100%;
+  min-height: 38px;
+  padding: 0 12px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font-size: 12.3px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.tech-card__button.button--soft-success {
+  font-weight: 600;
+}
+
+.tech-status {
+  display: flex;
+  min-height: 470px;
+  grid-column: 1 / -1;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  padding: 40px 24px;
+  border: 1px dashed #e2e6ed;
+  border-radius: var(--radius-lg);
+  background:
+    radial-gradient(circle at 50% 40%, rgba(238, 42, 123, 0.045), transparent 34%),
+    #fcfcfd;
+  text-align: center;
+}
+
+.tech-status--loading p {
+  margin-top: 17px;
+  color: #344054;
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.tech-status--loading > span:last-child {
+  margin-top: 5px;
+  color: var(--color-muted);
+  font-size: 12.5px;
+}
+
+.tech-spinner {
+  display: block;
+  width: 34px;
+  height: 34px;
+  border: 3px solid #f2e8f5;
+  border-top-color: #ee2a7b;
+  border-right-color: #b22bd0;
+  border-radius: 50%;
+  animation: spin 760ms linear infinite;
+}
+
+.tech-status--error .tech-status__icon {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border-radius: 50%;
+  background: #fff1f2;
+  color: #d92d20;
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.tech-status--error h3 {
+  margin-top: 16px;
+  font-size: 19px;
+  letter-spacing: -0.035em;
+}
+
+.tech-status--error p {
+  max-width: 360px;
+  margin-top: 7px;
+  color: var(--color-body);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.tech-status--error .button {
+  min-height: 40px;
+  margin-top: 20px;
+  gap: 7px;
+  font-size: 12.5px;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ==========================================================================
    Authentication dialog
    ========================================================================== */
 
