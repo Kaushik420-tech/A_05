@@ -1,7 +1,14 @@
+import Navbar from './components/Navbar.jsx';
+
 export default function App() {
   return (
-    <main>
-      <h1>DevStack is taking shape.</h1>
-    </main>
+    <div className="app">
+      <Navbar />
+      <main>
+        <section className="container" style={{ minHeight: '70vh', paddingTop: '5rem' }}>
+          <h1>DevStack is taking shape.</h1>
+        </section>
+      </main>
+    </div>
   );
 }
