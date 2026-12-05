@@ -18,7 +18,6 @@ const badgeTones = {
 export default function TechnologyCard({ technology, isAdded, onAdd }) {
   const { id, name, category, description, icon, rating, difficulty, badge } = technology;
   const badgeTone = badgeTones[badge] ?? 'neutral';
-  const categoryClass = category.toLowerCase().replaceAll(' ', '-');
 
   return (
     <article className="tech-card" aria-labelledby={`technology-${id}`}>
@@ -35,7 +34,7 @@ export default function TechnologyCard({ technology, isAdded, onAdd }) {
       <p className="tech-card__description">{description}</p>
 
       <div className="tech-card__meta">
-        <span className={`tech-category tech-category--${categoryClass}`}>{category}</span>
+        <span className="tech-category">{category}</span>
         <span className="tech-card__difficulty">{difficulty}</span>
         <span className="tech-card__rating" aria-label={`Rated ${rating} out of 5`}>
           <StarIcon size={12} />
@@ -45,7 +44,7 @@ export default function TechnologyCard({ technology, isAdded, onAdd }) {
 
       <button
         type="button"
-        className={`button tech-card__button ${isAdded ? 'button--soft-success' : 'button--dark'}`}
+        className={`tech-card__button${isAdded ? ' tech-card__button--added' : ''}`}
         onClick={() => onAdd(technology)}
         disabled={isAdded}
       >

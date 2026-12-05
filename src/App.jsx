@@ -1,99 +1,94 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { ToastContainer, toast } from 'react-toastify';
-import Navbar from './components/Navbar.jsx';
-import Hero from './components/Hero.jsx';
-import TechnologySection from './components/TechnologySection.jsx';
 import Footer from './components/Footer.jsx';
-
-const MINIMUM_LOADING_TIME = 400;
+import Hero from './components/Hero.jsx';
+import Navbar from './components/Navbar.jsx';
+import TechnologySection from './components/TechnologySection.jsx';
 
 export default function App() {
   const [technologies, setTechnologies] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState('');
-  const [retryCount, setRetryCount] = useState(0);
+  const [status, setStatus] = useState('loading');
+  const [reloadKey, setReloadKey] = useState(0);
   const [stack, setStack] = useState([]);
-  const stackIdsRef = useRef(new Set());
 
   useEffect(() => {
     const controller = new AbortController();
 
-    async function loadTechnologies() {
-      setLoading(true);
-      setError('');
+    async function fetchTechnologies() {
+      setStatus('loading');
 
       try {
-        const [response] = await Promise.all([
-          fetch('/data/technologies.json', { signal: controller.signal }),
-          new Promise((resolve) => setTimeout(resolve, MINIMUM_LOADING_TIME)),
-        ]);
+        const response = await fetch('/data/technologies.json', {
+          signal: controller.signal,
+        });
 
         if (!response.ok) {
-          throw new Error(`Request failed with status ${response.status}`);
+          throw new Error(`Catalogue request failed with status ${response.status}.`);
         }
 
         const data = await response.json();
 
         if (!Array.isArray(data)) {
-          throw new Error('The technology catalogue must be an array.');
+          throw new Error('Catalogue data should be an array.');
         }
 
-        if (!controller.signal.aborted) setTechnologies(data);
-      } catch (loadError) {
-        if (loadError.name !== 'AbortError' && !controller.signal.aborted) {
-          setError('The technology catalogue could not be loaded.');
+        setTechnologies(data);
+        setStatus('ready');
+      } catch (error) {
+        if (error.name !== 'AbortError') {
+          setStatus('error');
         }
-      } finally {
-        if (!controller.signal.aborted) setLoading(false);
       }
     }
 
-    loadTechnologies();
+    fetchTechnologies();
 
     return () => controller.abort();
-  }, [retryCount]);
+  }, [reloadKey]);
 
-  const addedIds = new Set(stack.map((technology) => technology.id));
-
-  const handleAdd = (technology) => {
-    if (stackIdsRef.current.has(technology.id)) {
+  function addToStack(technology) {
+    if (stack.some((item) => item.id === technology.id)) {
       toast.warning(`${technology.name} is already in your stack.`);
       return;
     }
 
-    stackIdsRef.current.add(technology.id);
-    setStack((current) => [...current, technology]);
+    setStack((currentStack) => {
+      if (currentStack.some((item) => item.id === technology.id)) {
+        return currentStack;
+      }
+
+      return [...currentStack, technology];
+    });
+
     toast.success(`${technology.name} added to your stack.`);
-  };
+  }
 
-  const handleRemove = (technology) => {
-    stackIdsRef.current.delete(technology.id);
-    setStack((current) => current.filter((item) => item.id !== technology.id));
+  function removeFromStack(technology) {
+    setStack((currentStack) => currentStack.filter((item) => item.id !== technology.id));
     toast.info(`${technology.name} removed from your stack.`);
-  };
+  }
 
-  const handleRemoveAll = () => {
-    if (stackIdsRef.current.size === 0) return;
-    stackIdsRef.current.clear();
+  function clearStack() {
+    if (stack.length === 0) return;
+
     setStack([]);
     toast.info('Your stack has been cleared.');
-  };
+  }
 
   return (
     <div className="app">
       <Navbar />
+
       <main>
         <Hero />
         <TechnologySection
           technologies={technologies}
-          loading={loading}
-          error={error}
-          onRetry={() => setRetryCount((count) => count + 1)}
-          addedIds={addedIds}
-          onAdd={handleAdd}
+          status={status}
           stack={stack}
-          onRemove={handleRemove}
-          onRemoveAll={handleRemoveAll}
+          onAdd={addToStack}
+          onRemove={removeFromStack}
+          onClear={clearStack}
+          onRetry={() => setReloadKey((currentKey) => currentKey + 1)}
         />
       </main>
 
@@ -102,7 +97,6 @@ export default function App() {
       <ToastContainer
         position="bottom-right"
         autoClose={2400}
-        hideProgressBar={false}
         newestOnTop
         closeOnClick
         pauseOnFocusLoss

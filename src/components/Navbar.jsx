@@ -1,7 +1,7 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
+import { toast } from 'react-toastify';
 import Brand from './Brand.jsx';
 import { CloseIcon, MenuIcon } from './Icons.jsx';
-import AuthDialog from './AuthDialog.jsx';
 
 const navLinks = [
   { label: 'Home', href: '#home' },
@@ -14,22 +14,19 @@ const navLinks = [
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeLink, setActiveLink] = useState('Home');
-  const [authMode, setAuthMode] = useState(null);
-
-  const closeAuth = useCallback(() => setAuthMode(null), []);
 
   useEffect(() => {
     if (!menuOpen) return undefined;
 
     document.body.classList.add('menu-open');
 
-    const handleKeyDown = (event) => {
+    function handleKeyDown(event) {
       if (event.key === 'Escape') setMenuOpen(false);
-    };
+    }
 
-    const handleResize = () => {
+    function handleResize() {
       if (window.innerWidth > 960) setMenuOpen(false);
-    };
+    }
 
     document.addEventListener('keydown', handleKeyDown);
     window.addEventListener('resize', handleResize);
@@ -41,94 +38,84 @@ export default function Navbar() {
     };
   }, [menuOpen]);
 
-  const handleNavClick = (label) => {
+  function followLink(label) {
     setActiveLink(label);
     setMenuOpen(false);
-  };
+  }
 
-  const openAuth = (mode) => {
+  function showAccountNotice() {
     setMenuOpen(false);
-    setAuthMode(mode);
-  };
+    toast.info('No account is needed for this stack builder demo.');
+  }
 
   return (
-    <>
-      <header className="site-header">
-        <nav className="navbar container" aria-label="Primary navigation">
-          <button
-            type="button"
-            className="navbar__menu-toggle"
-            aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            aria-expanded={menuOpen}
-            aria-controls="mobile-navigation"
-            onClick={() => setMenuOpen((isOpen) => !isOpen)}
-          >
-            {menuOpen ? <CloseIcon size={21} /> : <MenuIcon />}
-          </button>
-
-          <a
-            className="navbar__brand"
-            href="#home"
-            aria-label="DevStack home"
-            onClick={() => handleNavClick('Home')}
-          >
-            <Brand />
-          </a>
-
-          <div className="navbar__links">
-            {navLinks.map((link) => (
-              <a
-                key={link.label}
-                className={`navbar__link ${activeLink === link.label ? 'is-active' : ''}`}
-                href={link.href}
-                aria-current={activeLink === link.label ? 'page' : undefined}
-                onClick={() => handleNavClick(link.label)}
-              >
-                {link.label}
-              </a>
-            ))}
-          </div>
-
-          <div className="navbar__actions">
-            <button type="button" className="navbar__signin" onClick={() => openAuth('signin')}>
-              Sign In
-            </button>
-            <button type="button" className="navbar__signup" onClick={() => openAuth('signup')}>
-              Sign Up
-            </button>
-          </div>
-        </nav>
-
-        <div
-          className={`mobile-nav ${menuOpen ? 'is-open' : ''}`}
-          id="mobile-navigation"
-          aria-hidden={!menuOpen}
+    <header className="site-header">
+      <nav className="navbar container" aria-label="Primary navigation">
+        <button
+          type="button"
+          className="navbar__menu-toggle"
+          aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+          aria-expanded={menuOpen}
+          aria-controls="mobile-navigation"
+          onClick={() => setMenuOpen((isOpen) => !isOpen)}
         >
-          <nav className="container mobile-nav__inner" aria-label="Mobile navigation">
-            {navLinks.map((link, index) => (
-              <a
-                key={link.label}
-                className={`mobile-nav__link ${activeLink === link.label ? 'is-active' : ''}`}
-                href={link.href}
-                onClick={() => handleNavClick(link.label)}
-              >
-                <span>{link.label}</span>
-                <span className="mobile-nav__index" aria-hidden="true">
-                  0{index + 1}
-                </span>
-              </a>
-            ))}
-          </nav>
-        </div>
-      </header>
+          {menuOpen ? <CloseIcon size={21} /> : <MenuIcon />}
+        </button>
 
-      {authMode && (
-        <AuthDialog
-          mode={authMode}
-          onClose={closeAuth}
-          onSwitchMode={() => setAuthMode((current) => (current === 'signin' ? 'signup' : 'signin'))}
-        />
-      )}
-    </>
+        <a
+          className="navbar__brand"
+          href="#home"
+          aria-label="DevStack home"
+          onClick={() => followLink('Home')}
+        >
+          <Brand />
+        </a>
+
+        <div className="navbar__links">
+          {navLinks.map((link) => (
+            <a
+              key={link.label}
+              className={`navbar__link${activeLink === link.label ? ' is-active' : ''}`}
+              href={link.href}
+              aria-current={activeLink === link.label ? 'page' : undefined}
+              onClick={() => followLink(link.label)}
+            >
+              {link.label}
+            </a>
+          ))}
+        </div>
+
+        <div className="navbar__actions">
+          <button type="button" className="navbar__signin" onClick={showAccountNotice}>
+            Sign In
+          </button>
+          <button type="button" className="navbar__signup" onClick={showAccountNotice}>
+            Sign Up
+          </button>
+        </div>
+      </nav>
+
+      <div
+        className={`mobile-nav${menuOpen ? ' is-open' : ''}`}
+        id="mobile-navigation"
+        aria-hidden={!menuOpen}
+      >
+        <nav className="mobile-nav__inner container" aria-label="Mobile navigation">
+          {navLinks.map((link, index) => (
+            <a
+              key={link.label}
+              className={`mobile-nav__link${activeLink === link.label ? ' is-active' : ''}`}
+              href={link.href}
+              onClick={() => followLink(link.label)}
+            >
+              <span>{link.label}</span>
+              <span className="mobile-nav__index" aria-hidden="true">
+                {String(index + 1).padStart(2, '0')}
+              </span>
+            </a>
+          ))}
+        </nav>
+      </div>
+    </header>
   );
 }

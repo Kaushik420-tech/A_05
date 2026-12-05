@@ -1,6 +1,5 @@
-import TechnologyCard from './TechnologyCard.jsx';
 import StackPanel from './StackPanel.jsx';
-import { RefreshIcon } from './Icons.jsx';
+import TechnologyCard from './TechnologyCard.jsx';
 
 function LoadingState() {
   return (
@@ -21,7 +20,6 @@ function ErrorState({ onRetry }) {
       <h3>We couldn’t load the technologies.</h3>
       <p>Check your connection and try again — your next stack is waiting.</p>
       <button type="button" className="button button--outline" onClick={onRetry}>
-        <RefreshIcon />
         Try Again
       </button>
     </div>
@@ -30,14 +28,12 @@ function ErrorState({ onRetry }) {
 
 export default function TechnologySection({
   technologies,
-  loading,
-  error,
-  onRetry,
-  addedIds,
-  onAdd,
+  status,
   stack,
+  onAdd,
   onRemove,
-  onRemoveAll,
+  onClear,
+  onRetry,
 }) {
   return (
     <section className="technologies" id="technologies" aria-labelledby="technologies-heading">
@@ -50,24 +46,25 @@ export default function TechnologySection({
         </header>
 
         <div className="tech-layout">
-          <div className="tech-grid" id="projects">
-            {loading && <LoadingState />}
-
-            {!loading && error && <ErrorState onRetry={onRetry} />}
-
-            {!loading &&
-              !error &&
+          <div
+            className="tech-grid"
+            id="projects"
+            aria-busy={status === 'loading'}
+          >
+            {status === 'loading' && <LoadingState />}
+            {status === 'error' && <ErrorState onRetry={onRetry} />}
+            {status === 'ready' &&
               technologies.map((technology) => (
                 <TechnologyCard
                   key={technology.id}
                   technology={technology}
-                  isAdded={addedIds.has(technology.id)}
+                  isAdded={stack.some((item) => item.id === technology.id)}
                   onAdd={onAdd}
                 />
               ))}
           </div>
 
-          <StackPanel stack={stack} onRemove={onRemove} onRemoveAll={onRemoveAll} />
+          <StackPanel stack={stack} onRemove={onRemove} onClear={onClear} />
         </div>
       </div>
     </section>
