@@ -1,0 +1,21 @@
+{
+  "name": "devstack-a05",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "A polished development-stack builder built with React and Vite.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-toastify": "^11.2.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.3.1",
+    "vite": "^8.4.1"
+  }
+}
