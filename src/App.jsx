@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { ToastContainer, toast } from 'react-toastify';
 import Navbar from './components/Navbar.jsx';
 import Hero from './components/Hero.jsx';
 import TechnologySection from './components/TechnologySection.jsx';
@@ -52,6 +53,27 @@ export default function App() {
 
   const addedIds = new Set(stack.map((technology) => technology.id));
 
+  const handleAdd = (technology) => {
+    if (stack.some((item) => item.id === technology.id)) {
+      toast.warning(`${technology.name} is already in your stack.`);
+      return;
+    }
+
+    setStack((current) => [...current, technology]);
+    toast.success(`${technology.name} added to your stack.`);
+  };
+
+  const handleRemove = (technology) => {
+    setStack((current) => current.filter((item) => item.id !== technology.id));
+    toast.info(`${technology.name} removed from your stack.`);
+  };
+
+  const handleRemoveAll = () => {
+    if (stack.length === 0) return;
+    setStack([]);
+    toast.info('Your stack has been cleared.');
+  };
+
   return (
     <div className="app">
       <Navbar />
@@ -63,9 +85,24 @@ export default function App() {
           error={error}
           onRetry={() => setRetryCount((count) => count + 1)}
           addedIds={addedIds}
-          onAdd={(technology) => setStack((current) => [...current, technology])}
+          onAdd={handleAdd}
+          stack={stack}
+          onRemove={handleRemove}
+          onRemoveAll={handleRemoveAll}
         />
       </main>
+
+      <ToastContainer
+        position="bottom-right"
+        autoClose={2400}
+        hideProgressBar={false}
+        newestOnTop
+        closeOnClick
+        pauseOnFocusLoss
+        pauseOnHover
+        theme="light"
+        limit={3}
+      />
     </div>
   );
 }

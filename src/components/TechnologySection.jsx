@@ -1,4 +1,5 @@
 import TechnologyCard from './TechnologyCard.jsx';
+import StackPanel from './StackPanel.jsx';
 import { RefreshIcon } from './Icons.jsx';
 
 function LoadingState() {
@@ -34,6 +35,9 @@ export default function TechnologySection({
   onRetry,
   addedIds,
   onAdd,
+  stack,
+  onRemove,
+  onRemoveAll,
 }) {
   return (
     <section className="technologies" id="technologies" aria-labelledby="technologies-heading">
@@ -45,21 +49,25 @@ export default function TechnologySection({
           <p>Pick one technology per category to build your ideal stack.</p>
         </header>
 
-        <div className="tech-grid" id="projects">
-          {loading && <LoadingState />}
+        <div className="tech-layout">
+          <div className="tech-grid" id="projects">
+            {loading && <LoadingState />}
 
-          {!loading && error && <ErrorState onRetry={onRetry} />}
+            {!loading && error && <ErrorState onRetry={onRetry} />}
 
-          {!loading &&
-            !error &&
-            technologies.map((technology) => (
-              <TechnologyCard
-                key={technology.id}
-                technology={technology}
-                isAdded={addedIds.has(technology.id)}
-                onAdd={onAdd}
-              />
-            ))}
+            {!loading &&
+              !error &&
+              technologies.map((technology) => (
+                <TechnologyCard
+                  key={technology.id}
+                  technology={technology}
+                  isAdded={addedIds.has(technology.id)}
+                  onAdd={onAdd}
+                />
+              ))}
+          </div>
+
+          <StackPanel stack={stack} onRemove={onRemove} onRemoveAll={onRemoveAll} />
         </div>
       </div>
     </section>

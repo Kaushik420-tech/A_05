@@ -122,6 +122,24 @@
     margin-bottom: 24px;
   }
 
+  .tech-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+  }
+
+  .stack-panel {
+    position: static;
+    order: -1;
+  }
+
+  .stack-panel__empty {
+    min-height: 92px;
+  }
+
+  .stack-list {
+    max-height: 265px;
+  }
+
   .tech-status {
     min-height: 400px;
   }
@@ -155,8 +173,19 @@
     font-size: 13px;
   }
 
+  .stack-panel {
+    padding: 18px;
+  }
+
   .tech-status {
     min-height: 340px;
+  }
+
+  .Toastify__toast-container {
+    right: 12px;
+    bottom: 12px;
+    left: 12px;
+    width: auto;
   }
 }
 
