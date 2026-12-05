@@ -190,6 +190,123 @@
 }
 
 /* ==========================================================================
+   Hero
+   ========================================================================== */
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 82px 0 72px;
+  scroll-margin-top: calc(var(--nav-height) + 10px);
+}
+
+.hero__backdrop {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background:
+    radial-gradient(circle at 79% 44%, rgba(238, 42, 123, 0.09), transparent 29%),
+    radial-gradient(circle at 92% 52%, rgba(139, 47, 227, 0.07), transparent 24%),
+    radial-gradient(circle at 11% 82%, rgba(255, 122, 24, 0.035), transparent 23%);
+  pointer-events: none;
+}
+
+.hero__container {
+  display: grid;
+  min-height: 510px;
+  grid-template-columns: minmax(0, 1.08fr) minmax(360px, 0.92fr);
+  align-items: center;
+  gap: 46px;
+}
+
+.hero__copy {
+  position: relative;
+  z-index: 1;
+  max-width: 585px;
+}
+
+.hero__title {
+  color: #0a1020;
+  font-size: clamp(2.75rem, 4.6vw, 3.7rem);
+  font-weight: 800;
+  line-height: 1.055;
+  letter-spacing: -0.052em;
+}
+
+.hero__title-line {
+  display: block;
+}
+
+.hero__title .text-gradient {
+  padding-bottom: 0.08em;
+}
+
+.hero__description {
+  max-width: 528px;
+  margin-top: 25px;
+  color: #667085;
+  font-size: 17px;
+  line-height: 1.66;
+  letter-spacing: -0.012em;
+}
+
+.hero__actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 33px;
+}
+
+.hero__actions .button--primary {
+  min-width: 184px;
+}
+
+.hero__actions .button--outline {
+  min-width: 115px;
+}
+
+.hero__visual {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+}
+
+.hero__halo {
+  position: absolute;
+  width: 74%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--brand-gradient);
+  filter: blur(58px);
+  opacity: 0.15;
+  transform: translate(4%, 3%);
+}
+
+.hero__image {
+  position: relative;
+  width: min(100%, 425px);
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 22px 35px rgba(55, 33, 153, 0.13));
+  animation: hero-float 7s ease-in-out infinite;
+  user-select: none;
+}
+
+@keyframes hero-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-9px);
+  }
+}
+
+/* ==========================================================================
    Authentication dialog
    ========================================================================== */
 

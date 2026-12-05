@@ -1,4 +1,109 @@
 /* ==========================================================================
+   Responsive hero
+   ========================================================================== */
+
+@media (max-width: 1060px) {
+  .hero__container {
+    grid-template-columns: minmax(0, 1.12fr) minmax(320px, 0.88fr);
+    gap: 28px;
+  }
+
+  .hero__image {
+    width: min(100%, 380px);
+  }
+
+  .hero__description {
+    max-width: 490px;
+  }
+}
+
+@media (max-width: 900px) {
+  .hero {
+    padding: 58px 0 54px;
+  }
+
+  .hero__container {
+    min-height: 0;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 30px;
+    text-align: center;
+  }
+
+  .hero__copy {
+    max-width: 700px;
+    margin-inline: auto;
+  }
+
+  .hero__title {
+    font-size: clamp(2.65rem, 8vw, 3.8rem);
+  }
+
+  .hero__description {
+    max-width: 555px;
+    margin: 22px auto 0;
+    font-size: 16px;
+  }
+
+  .hero__actions {
+    justify-content: center;
+    margin-top: 28px;
+  }
+
+  .hero__visual {
+    margin-top: 2px;
+  }
+
+  .hero__image {
+    width: min(74vw, 360px);
+  }
+}
+
+@media (max-width: 540px) {
+  .hero {
+    padding: 44px 0 42px;
+  }
+
+  .hero__container {
+    gap: 26px;
+  }
+
+  .hero__title {
+    font-size: clamp(2.3rem, 10.8vw, 3rem);
+    line-height: 1.07;
+  }
+
+  .hero__description {
+    margin-top: 18px;
+    font-size: 14.5px;
+    line-height: 1.62;
+  }
+
+  .hero__actions {
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 24px;
+  }
+
+  .hero__actions .button {
+    min-height: 45px;
+    padding-inline: 19px;
+    font-size: 12.5px;
+  }
+
+  .hero__actions .button--primary {
+    min-width: 173px;
+  }
+
+  .hero__actions .button--outline {
+    min-width: 108px;
+  }
+
+  .hero__image {
+    width: min(76vw, 310px);
+  }
+}
+
+/* ==========================================================================
    Responsive navigation
    ========================================================================== */
 
