@@ -1,6 +1,12 @@
 /* ==========================================================================
-   Responsive hero
+   Wide tablet and small desktop
    ========================================================================== */
+
+@media (max-width: 1180px) {
+  .tech-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
 
 @media (max-width: 1060px) {
   .hero__container {
@@ -17,180 +23,8 @@
   }
 }
 
-@media (max-width: 900px) {
-  .hero {
-    padding: 58px 0 54px;
-  }
-
-  .hero__container {
-    min-height: 0;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 30px;
-    text-align: center;
-  }
-
-  .hero__copy {
-    max-width: 700px;
-    margin-inline: auto;
-  }
-
-  .hero__title {
-    font-size: clamp(2.65rem, 8vw, 3.8rem);
-  }
-
-  .hero__description {
-    max-width: 555px;
-    margin: 22px auto 0;
-    font-size: 16px;
-  }
-
-  .hero__actions {
-    justify-content: center;
-    margin-top: 28px;
-  }
-
-  .hero__visual {
-    margin-top: 2px;
-  }
-
-  .hero__image {
-    width: min(74vw, 360px);
-  }
-}
-
-@media (max-width: 540px) {
-  .hero {
-    padding: 44px 0 42px;
-  }
-
-  .hero__container {
-    gap: 26px;
-  }
-
-  .hero__title {
-    font-size: clamp(1.86rem, 9.3vw, 3rem);
-    line-height: 1.08;
-  }
-
-  .hero__description {
-    margin-top: 18px;
-    font-size: 14.5px;
-    line-height: 1.62;
-  }
-
-  .hero__actions {
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-top: 24px;
-  }
-
-  .hero__actions .button {
-    min-height: 45px;
-    padding-inline: 19px;
-    font-size: 12.5px;
-  }
-
-  .hero__actions .button--primary {
-    min-width: 173px;
-  }
-
-  .hero__actions .button--outline {
-    min-width: 108px;
-  }
-
-  .hero__image {
-    width: min(76vw, 310px);
-  }
-}
-
 /* ==========================================================================
-   Responsive technology catalogue
-   ========================================================================== */
-
-@media (max-width: 1180px) {
-  .tech-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 900px) {
-  .technologies {
-    padding: 54px 0 76px;
-  }
-
-  .section-heading {
-    margin-bottom: 24px;
-  }
-
-  .tech-layout {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 22px;
-  }
-
-  .stack-panel {
-    position: static;
-    order: -1;
-  }
-
-  .stack-panel__empty {
-    min-height: 92px;
-  }
-
-  .stack-list {
-    max-height: 265px;
-  }
-
-  .tech-status {
-    min-height: 400px;
-  }
-}
-
-@media (max-width: 620px) {
-  .technologies {
-    padding-top: 46px;
-  }
-
-  .section-heading h2 {
-    font-size: clamp(1.95rem, 9vw, 2.35rem);
-  }
-
-  .section-heading p {
-    max-width: 360px;
-    margin-top: 8px;
-    font-size: 13.5px;
-  }
-
-  .tech-grid {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 15px;
-  }
-
-  .tech-card {
-    padding: 19px;
-  }
-
-  .tech-card__description {
-    font-size: 13px;
-  }
-
-  .stack-panel {
-    padding: 18px;
-  }
-
-  .tech-status {
-    min-height: 340px;
-  }
-
-  .Toastify__toast-container {
-    right: 12px;
-    bottom: 12px;
-    left: 12px;
-    width: auto;
-  }
-}
-
-/* ==========================================================================
-   Responsive navigation
+   Mobile navigation
    ========================================================================== */
 
 @media (max-width: 960px) {
@@ -216,7 +50,6 @@
   .navbar__brand {
     position: absolute;
     left: 50%;
-    justify-self: auto;
     transform: translateX(-50%);
   }
 
@@ -298,6 +131,81 @@
     font-weight: 500;
     letter-spacing: 0.06em;
   }
+}
+
+/* ==========================================================================
+   Tablet layout
+   ========================================================================== */
+
+@media (max-width: 900px) {
+  .hero {
+    padding: 58px 0 54px;
+  }
+
+  .hero__container {
+    min-height: 0;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 30px;
+    text-align: center;
+  }
+
+  .hero__copy {
+    max-width: 700px;
+    margin-inline: auto;
+  }
+
+  .hero__title {
+    font-size: clamp(2.65rem, 8vw, 3.8rem);
+  }
+
+  .hero__description {
+    max-width: 555px;
+    margin: 22px auto 0;
+    font-size: 16px;
+  }
+
+  .hero__actions {
+    justify-content: center;
+    margin-top: 28px;
+  }
+
+  .hero__visual {
+    margin-top: 2px;
+  }
+
+  .hero__image {
+    width: min(74vw, 360px);
+  }
+
+  .technologies {
+    padding: 54px 0 76px;
+  }
+
+  .section-heading {
+    margin-bottom: 24px;
+  }
+
+  .tech-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+  }
+
+  .stack-panel {
+    position: static;
+    order: -1;
+  }
+
+  .stack-panel__empty {
+    min-height: 92px;
+  }
+
+  .stack-list {
+    max-height: 265px;
+  }
+
+  .tech-status {
+    min-height: 400px;
+  }
 
   .footer__main {
     grid-template-columns: minmax(0, 1fr);
@@ -318,7 +226,98 @@
   }
 }
 
+/* ==========================================================================
+   Small tablet and mobile
+   ========================================================================== */
+
+@media (max-width: 620px) {
+  .technologies {
+    padding-top: 46px;
+  }
+
+  .section-heading h2 {
+    font-size: clamp(1.95rem, 9vw, 2.35rem);
+  }
+
+  .section-heading p {
+    max-width: 360px;
+    margin-top: 8px;
+    font-size: 13.5px;
+  }
+
+  .tech-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 15px;
+  }
+
+  .tech-card {
+    padding: 19px;
+  }
+
+  .tech-card__description {
+    font-size: 13px;
+  }
+
+  .stack-panel {
+    padding: 18px;
+  }
+
+  .tech-status {
+    min-height: 340px;
+  }
+
+  .Toastify__toast-container {
+    right: 12px;
+    bottom: 12px;
+    left: 12px;
+    width: auto;
+  }
+}
+
 @media (max-width: 540px) {
+  .hero {
+    padding: 44px 0 42px;
+  }
+
+  .hero__container {
+    gap: 26px;
+  }
+
+  .hero__title {
+    font-size: clamp(1.86rem, 9.3vw, 3rem);
+    line-height: 1.08;
+  }
+
+  .hero__description {
+    margin-top: 18px;
+    font-size: 14.5px;
+    line-height: 1.62;
+  }
+
+  .hero__actions {
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 24px;
+  }
+
+  .hero__actions .button {
+    min-height: 45px;
+    padding-inline: 19px;
+    font-size: 12.5px;
+  }
+
+  .hero__actions .button--primary {
+    min-width: 173px;
+  }
+
+  .hero__actions .button--outline {
+    min-width: 108px;
+  }
+
+  .hero__image {
+    width: min(76vw, 310px);
+  }
+
   .navbar__actions {
     gap: 7px;
   }
@@ -376,10 +375,6 @@
     gap: 6px;
   }
 
-  .navbar__brand {
-    gap: 0;
-  }
-
   .navbar__brand .brand__mark {
     width: 26px;
     height: 26px;
@@ -408,13 +403,5 @@
 
   .footer__group a {
     font-size: 10.8px;
-  }
-
-  .auth-backdrop {
-    padding: 14px;
-  }
-
-  .auth-dialog {
-    padding: 30px 22px 25px;
   }
 }

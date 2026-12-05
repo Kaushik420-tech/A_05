@@ -15,7 +15,7 @@
 }
 
 :root {
-  /* The single source of truth for the DevStack brand gradient. */
+  /* Change this one gradient to re-theme the brand accents. */
   --brand-gradient: linear-gradient(100deg, #ff7a18 0%, #ee2a7b 48%, #8b2fe3 100%);
 
   --color-ink: #0b1220;
@@ -23,12 +23,10 @@
   --color-body: #667085;
   --color-muted: #98a2b3;
   --color-border: #eaecf0;
-  --color-border-strong: #d0d5dd;
   --color-surface: #ffffff;
   --color-surface-soft: #f8fafc;
   --color-success: #15803d;
   --color-success-soft: #f0fdf4;
-  --color-danger: #d92d20;
 
   --font-body: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-display: 'Manrope', var(--font-body);
@@ -36,7 +34,6 @@
   --container-width: 1220px;
   --nav-height: 76px;
   --radius-sm: 8px;
-  --radius-md: 12px;
   --radius-lg: 16px;
   --shadow-card: 0 1px 2px rgba(16, 24, 40, 0.03), 0 8px 24px rgba(16, 24, 40, 0.045);
   --shadow-card-hover: 0 2px 4px rgba(16, 24, 40, 0.04), 0 18px 36px rgba(16, 24, 40, 0.09);
@@ -72,8 +69,7 @@ body {
   text-rendering: optimizeLegibility;
 }
 
-body.menu-open,
-body.modal-open {
+body.menu-open {
   overflow: hidden;
 }
 
@@ -192,8 +188,8 @@ img {
 
 .button--primary {
   background: var(--brand-gradient);
-  background-size: 160% 100%;
   background-position: 0 50%;
+  background-size: 160% 100%;
   box-shadow: var(--shadow-button);
   color: #ffffff;
   transition:
@@ -210,49 +206,13 @@ img {
 .button--outline {
   border-color: var(--color-border);
   background: rgba(255, 255, 255, 0.9);
-  color: #344054;
   box-shadow: 0 1px 2px rgba(16, 24, 40, 0.03);
+  color: #344054;
 }
 
 .button--outline:hover {
   border-color: #cfd4dc;
   background: #fcfcfd;
-}
-
-.button--dark {
-  min-height: 38px;
-  border-radius: var(--radius-sm);
-  background: #101828;
-  color: #ffffff;
-  font-size: 12.5px;
-  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.14);
-}
-
-.button--dark:hover {
-  background: #1d2939;
-  box-shadow: 0 4px 10px rgba(16, 24, 40, 0.16);
-  transform: none;
-}
-
-.button--soft-success {
-  border: 1px solid #bbf7d0;
-  background: var(--color-success-soft);
-  color: var(--color-success);
-}
-
-.button--soft-success:disabled {
-  opacity: 1;
-}
-
-.sr-only {
-  position: absolute !important;
-  width: 1px !important;
-  height: 1px !important;
-  padding: 0 !important;
-  overflow: hidden !important;
-  clip: rect(0, 0, 0, 0) !important;
-  white-space: nowrap !important;
-  border: 0 !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
